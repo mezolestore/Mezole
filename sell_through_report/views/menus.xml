@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_sell_through_report"
+              name="Sell-Through Report"
+              parent="stock.menu_warehouse_report"
+              action="action_sell_through_wizard"
+              groups="stock.group_stock_user"
+              sequence="15"/>
+</odoo>

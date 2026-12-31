@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="sell_through_wizard_view_form" model="ir.ui.view">
+        <field name="name">sell.through.wizard.form</field>
+        <field name="model">sell.through.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Sell-Through Report">
+                <group>
+                    <group string="Period">
+                        <field name="date_from"/>
+                        <field name="date_to"/>
+                        <field name="company_id" groups="base.group_multi_company" options="{'no_create': True}"/>
+                        <field name="warehouse_id" options="{'no_create': True}" groups="stock.group_stock_multi_warehouses"/>
+                    </group>
+                    <group string="Filters">
+                        <field name="product_scope" widget="radio"/>
+                        <field name="categ_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                    </group>
+                    <group string="Calculation">
+                        <field name="sell_through_basis" widget="radio"/>
+                        <field name="fast_threshold"/>
+                        <field name="medium_threshold"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="action_view_report" type="object" string="View Report" class="btn-primary" data-hotkey="q"/>
+                    <button name="action_export_xlsx" type="object" string="Export Excel" class="btn-secondary" data-hotkey="e"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_sell_through_wizard" model="ir.actions.act_window">
+        <field name="name">Sell-Through Report</field>
+        <field name="res_model">sell.through.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>
